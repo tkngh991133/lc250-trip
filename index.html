@@ -130,6 +130,12 @@ footer{max-width:960px;margin:70px auto 0;padding:26px 22px 44px;border-top:1px 
 .stage text.s{font-size:11px;fill:var(--sub);font-weight:500}
 .stage [data-m]{display:none}
 .stage[data-mode="fish"] [data-m~="fish"],.stage[data-mode="wide"] [data-m~="wide"],.stage[data-mode="stow"] [data-m~="stow"]{display:inline}
+.stage .human{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.stage .human *{vector-effect:non-scaling-stroke}
+.stage .human .arm{fill:var(--blue-soft)}
+.stage[data-mode="two"] [data-m~="two"]{display:inline}
+.stage[data-mode="two"] .zone{display:none}
+.stage[data-mode="two"] .desc p[data-m="two"]{display:block}
 .stage .desc b{display:block;font-size:19px;margin-bottom:4px}
 .stage .desc p{display:none;margin:0;font-size:16px;line-height:1.85}
 .stage[data-mode="fish"] .desc p[data-m="fish"],.stage[data-mode="wide"] .desc p[data-m="wide"],.stage[data-mode="stow"] .desc p[data-m="stow"]{display:block}
@@ -235,6 +241,11 @@ a.btn:hover{filter:brightness(1.08)}
 
 
 /* faq */
+.faq-tabs{margin:20px 0 6px}
+#faq.js .faq-group{display:none}
+#faq.js .faq-group.is-on{display:block}
+.faq-cat{margin:36px 0 4px;padding-bottom:8px;font-size:20px;line-height:1.5;color:var(--ink);border-bottom:2px solid var(--ink)}
+.faq-group .faq-cat{margin-top:14px}
 .faq-item{border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:16px 16px 14px;margin:14px 0}
 .faq-item h3{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:16.5px;line-height:1.6;color:var(--ink)}
 .faq-item .a{display:flex;gap:12px;align-items:flex-start;padding-top:12px;border-top:1px dashed var(--line)}
@@ -263,7 +274,7 @@ section,#contact{scroll-margin-top:52px}
     <li><a href="#compare" data-nav="compare" tabindex="-1">比較</a></li>
     <li><a href="#design" data-nav="design" tabindex="-1">設計図</a></li>
     <li><a href="#kit" data-nav="kit" tabindex="-1">車中泊グッズ</a></li>
-    <li><a href="#plan" data-nav="plan" tabindex="-1">ホテルと併用</a></li>
+    <li><a href="#faq" data-nav="faq" tabindex="-1">よくあるQ&amp;A</a></li>
     <li><a class="ask" href="#contact" data-nav="contact" tabindex="-1">質問する</a></li>
   </ul>
 </nav>
@@ -309,10 +320,18 @@ section,#contact{scroll-margin-top:52px}
     <button type="button" data-mode="fish" aria-pressed="true">釣りの日(30L)</button>
       <button type="button" data-mode="big" aria-pressed="false">釣りの日(80L・大物)</button>
     <button type="button" data-mode="wide" aria-pressed="false">広く寝る日</button>
+    <button type="button" data-mode="two" aria-pressed="false">2人で寝る日</button>
     <button type="button" data-mode="stow" aria-pressed="false">ベッドを使わない日</button>
   </div>
   <div class="stage" id="stage" data-mode="fish">
     <svg viewBox="0 0 300 480" role="img" aria-label="2列目シートと荷物スペースを合わせた荷室を、実寸に近い縮尺で真上から見た配置図">
+      <defs>
+        <g id="lc-human" class="human">
+          <ellipse cx="0" cy="22" rx="15" ry="22"/>
+          <path d="M10 46C22 47 38 50 41 58C40 70 33 78 33 90C33 105 30 115 31 125C32 138 36 146 35 158C36 185 37 205 34 222C31 235 33 255 35 272C36 292 30 306 28 316C31 322 34 332 30 338C26 343 16 342 12 338C9 330 11 322 12 314C10 300 8 285 7 272C8 255 9 240 8 226C6 205 3 185 1 170L1 164L-1 164C-3 185 -6 205 -8 226C-9 240 -8 255 -7 272C-8 285 -10 300 -12 314C-11 322 -9 330 -12 338C-16 342 -26 343 -30 338C-34 332 -31 322 -28 316C-30 306 -36 292 -35 272C-33 255 -31 235 -34 222C-37 205 -36 185 -35 158C-36 146 -32 138 -31 125C-30 115 -33 105 -33 90C-33 78 -40 70 -41 58C-38 50 -22 47 -10 46"/>
+          <path class="arm" d="M41 74C41 66 52 64 53 74L54 124L20 160Q14 166 10 158Q8 150 14 146L44 116L41 74ZM-41 74C-41 66 -52 64 -53 74L-54 124L-20 160Q-14 166 -10 158Q-8 150 -14 146L-44 116L-41 74Z"/>
+        </g>
+      </defs>
       <text class="s" x="150" y="20" text-anchor="middle">前(運転席側)</text>
       <text class="s" x="150" y="32" text-anchor="middle" style="display:none"></text>
       <rect class="car" x="37" y="40" width="226" height="400" rx="8"/>
@@ -336,6 +355,8 @@ section,#contact{scroll-margin-top:52px}
       <!-- 釣りの日・広く寝る日: 左はベッド -->
       <g data-m="fish big wide">
         <rect class="bed" x="37" y="44" width="113" height="360" rx="5"/>
+      </g>
+      <g data-m="fish big wide">
         <text x="94" y="214" text-anchor="middle">ベッド</text>
         <text class="s" x="94" y="232" text-anchor="middle">幅57cm</text>
       </g>
@@ -346,8 +367,20 @@ section,#contact{scroll-margin-top:52px}
       </g>
       <g data-m="wide">
         <rect class="bed" x="150" y="44" width="113" height="360" rx="5"/>
+      </g>
+      <g data-m="wide">
         <text x="206" y="214" text-anchor="middle">ベッド</text>
         <text class="s" x="206" y="232" text-anchor="middle">反対側も展開</text>
+      </g>
+      <g data-m="two">
+        <rect class="bed" x="35" y="44" width="90" height="180" rx="4"/>
+        <rect class="bed" x="125" y="44" width="140" height="180" rx="4"/>
+        <rect class="bed" x="45" y="226" width="80" height="180" rx="4"/>
+        <rect class="bed" x="125" y="226" width="130" height="180" rx="4"/>
+        <use href="#lc-human" transform="translate(109 52) scale(.734 .9412)"/>
+        <use href="#lc-human" transform="translate(193 52) scale(.78 1)"/>
+        <rect x="42" y="410" width="216" height="24" fill="var(--paper)"/>
+        <text class="s" x="150" y="426" text-anchor="middle">※左160cm、右170cm　標準体型</text>
       </g>
 
       <!-- クーラーは3つのモードで共通 -->
@@ -366,14 +399,15 @@ section,#contact{scroll-margin-top:52px}
     <div class="desc">
       <p data-m="fish"><b>釣りの日(30L)</b>左側をベッド、右側の後ろにクーラー、前にタックルボックス。釣りのあと濡れた道具を置いても、寝る側は汚れません。温泉と食事から戻ったら、そのまま横になれます。</p><p data-m="big"><b>釣りの日(80L・大物)</b>大物釣り用の80Lのクーラーは、荷物スペースの片側にほぼいっぱいで収まります。ベッドは左側のままで、タックルボックスは前に置きます。長さの余裕は、約7cmです。</p>
       <p data-m="wide"><b>広く寝る日</b>寝返りを打ちたいときは、反対側のフレームも展開します。左右に分けてあるので、寝る幅を日によって選べます。</p>
+      <p data-m="two"><b>2人で寝る日</b>ベッドの板は、左が幅40〜45cm、右が幅65〜70cmで、左右を合わせて、幅105〜115cm、長さ180cmの1つの面になります。図のヒト型は、左が身長160cm、右が170cmの標準体型で、2人を車の中央に並べています。どちらも、頭からつま先まで収まります。荷室に荷物を置く場所がなくなるので、クーラーとタックルボックスは、ルーフキャリアに出して、ラッシングベルトで固定する方法があります。</p>
       <p data-m="stow"><b>ベッドを使わない日</b>ベッドキットは、家に置いていきます。前の2つは2列目シートとして使い、荷物スペースにタックルボックスとクーラーを置きます。クーラーは約30Lで、荷物スペースの片側に収まります。</p>
-        <p class="assume" style="display:block;margin-top:12px">図は、荷室の幅約113cm、長さ約200cmに合わせた縮尺です。クーラーは30Lが31.5×69cm、80Lが41.5×102.5cm、タックルボックスは46.5×33.3cmの大きさで描いています。荷物スペースの長さは約110cmが目安です。</p>
+        <p class="assume" style="display:block;margin-top:12px">図は、荷室の幅約113cm、長さ約200cmに合わせた縮尺です。クーラーは30Lが31.5×69cm、80Lが41.5×102.5cm、タックルボックスは46.5×33.3cmの大きさで描いています。荷物スペースの長さは約110cmが目安です。ヒト型は、左が身長160cm、右が170cmの標準体型で描いています。</p>
     </div>
   </div>
 
   <div class="night">
     <p><b>夜の流れ</b></p>
-    <p>釣りのあとは温泉に入って、ご飯を食べて、車に戻ります。ベッドは自宅で組んだまま積んであるので、ここで設営することはありません。虫が気になる時期は、窓にウインドーネットを付けて寝ます。</p>
+    <p>釣りのあとは温泉に入って、ご飯を食べて、車に戻ります。1人で行くときは、ベッドは自宅で組んだまま積んであるので、ここで設営することはありません。虫が気になる時期は、窓にウインドーネットを付けて寝ます。</p>
   </div>
 </section>
 
@@ -472,6 +506,15 @@ section,#contact{scroll-margin-top:52px}
       </tbody>
     </table>
   </div>
+  <h3>ベッドの板(合板)の寸法</h3>
+  <p>フレームの上に敷く板の、カット寸法です。左右とも、前後2枚に分けています。</p>
+  <div class="scroll"><img width="1045" height="593" src="images/board-plan.png" alt="ベッドの板の寸法図。後ろ側は左40cm・右65cm、前側は左45cm・右70cm、長さは各90cm。ラワン構造用合板12mmを使用" loading="lazy"></div>
+  <p class="hint">横にスクロールできます。</p>
+  <ul class="change">
+    <li><b>材料</b><span>ラワン構造用合板(厚さ12mm)。販売サイズは910×1820mmで、1枚では足りないため2枚使っています。</span></li>
+    <li><b>寸法</b><span>長さは、後ろ側(トランク側)と前側(運転席側)で、それぞれ90cmです。幅は、後ろ側が左40cm・右65cm、前側が左45cm・右70cmです。</span></li>
+    <li><b>耐荷重</b><span>体重70kgを目安にしました。心配な方は、15mmなど厚めの板にすると良いかもしれません。筆者の使用感では、12mmで全く問題ありません。</span></li>
+  </ul>
 </section>
 
 <section id="honest">
@@ -494,7 +537,7 @@ section,#contact{scroll-margin-top:52px}
     <li><b>ランクル250で長距離を移動</b><span>運転支援を使って走ります。</span></li>
     <li><b>現地で釣る</b><span>タックルとクーラーは荷室の右側。寝る側を汚しません。</span></li>
     <li><b>温泉に入って、ご飯を食べる</b></li>
-    <li><b>車に戻ってそのまま寝る</b><span>現地での設営はゼロ。虫はウインドーネットで防ぎます。</span></li>
+    <li><b>車に戻ってそのまま寝る</b><span>1人なら現地での設営はゼロ。虫はウインドーネットで防ぎます。</span></li>
   </ol>
 </section>
 
@@ -577,17 +620,51 @@ section,#contact{scroll-margin-top:52px}
 
 <section id="faq">
   <h2>ランクル250ベッドキットのよくある質問</h2>
-  <div class="faq-item">
-    <h3><span class="mk" aria-hidden="true">Q</span><span>組み立てにどのくらいかかりますか</span></h3>
-    <div class="a"><span class="mk" aria-hidden="true">A</span><p>約5分です。差し込み式のパイプで組むので、工具は使いません。自宅で組んだ状態のまま積んで出発します。</p></div>
+    <div class="modes faq-tabs" role="group" aria-label="質問のカテゴリ">
+    <button type="button" data-cat="make" aria-pressed="true">作る・費用(5)</button>
+    <button type="button" data-cat="use" aria-pressed="false">使い方・広さ(8)</button>
+    <button type="button" data-cat="feel" aria-pressed="false">寝心地・快適さ・耐久(5)</button>
   </div>
+  <div class="faq-group is-on" data-cat="make">
+  <h3 class="faq-cat">作る・費用</h3>
   <div class="faq-item">
     <h3><span class="mk" aria-hidden="true">Q</span><span>費用はいくらでしたか</span></h3>
     <div class="a"><span class="mk" aria-hidden="true">A</span><p>約5万円です。記憶ベースのおおよその金額です。A社の車種専用キットは、発売時の価格で約30万円(工賃別)でした。くわしくは<a href="#compare">市販のベッドキットとの比較</a>に載せています。</p></div>
   </div>
   <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>作るのにどのくらいかかりますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>合計で10時間未満です。マットを作るのに2〜3時間かかりました。いちばん時間がかかったのは、イレクターパイプの寸法を合わせる作業です。設計図と部品表を公開しているので、同じ作りで作るなら、おもにマットを作る時間になります。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>設計図や部品表はありますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p><a href="#design">ベッドキットの設計図と部品表</a>に載せています。12月版の、右側フレーム1台分です。部品は、矢崎化工のイレクターパイプとジョイントで、公式通販サイトの<a href="https://yzk-shop.net/" target="_blank" rel="noopener noreferrer">ヤザキショッピング</a>で買えます。そのほかに聞きたいことは、<a href="#contact">質問フォーム</a>からどうぞ。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>どのグレードの車に使えますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>筆者の車は、ランドクルーザー250のVXディーゼルです。寸法は、この車での実例で、ほかのグレードや仕様は確認していません。作る前に、2列目シートを倒した面の寸法を測ってください。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>マットは何でできていますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>フレームの上に、厚さ12mmのラワン構造用合板を敷き、その上に厚み30mmの硬質ウレタンフォーム(チップクッション)を載せています。ウレタンと合板は、フレームの大きさに合わせてカットしました。フェイクレザーのカバーをウレタンに巻いて、合板にタッカーで留めています。</p></div>
+  </div>
+  </div>
+  <div class="faq-group" data-cat="use">
+  <h3 class="faq-cat">使い方・広さ</h3>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>組み立てにどのくらいかかりますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>約5分です。差し込み式のパイプで組むので、工具は使いません。1人で釣りに行くときは、自宅で組んだ状態のまま積んで出発します。</p></div>
+  </div>
+  <div class="faq-item">
     <h3><span class="mk" aria-hidden="true">Q</span><span>寝る広さは足りますか</span></h3>
     <div class="a"><span class="mk" aria-hidden="true">A</span><p>片側の幅は57cm、長さは約180cmで、両側を使うと幅は約114cmです。筆者はあまり寝返りをしないので、片側だけで困っていません。寝返りが多い人は、反対側のフレームも展開すると、広く使えます。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>大人2人でも寝られますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>寝られます。両側を展開すると、幅約114cm、長さ約180cmになります。筆者は、大人2人で寝て、余裕を持って寝られました。体格によって感じ方は変わります。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>2人で寝るとき、荷物はどうしますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>両側にベッドを展開すると、荷室に荷物を置く場所がなくなります。ロッドは、荷室の天井のバーに吊れます。クーラーボックスとタックルボックスは、寝るときだけルーフキャリアに出して、ラッシングベルトで固定する方法があります。2人で釣りに行く場合は、走行中の荷物を車内に積むため、ベッドキットは現地で組み立てる形になります。</p></div>
   </div>
   <div class="faq-item">
     <h3><span class="mk" aria-hidden="true">Q</span><span>片側だけ使えますか</span></h3>
@@ -598,17 +675,50 @@ section,#contact{scroll-margin-top:52px}
     <div class="a"><span class="mk" aria-hidden="true">A</span><p>使えます。パイプを分解してベルクロで束ね、マットと一緒に、2つのバッグにまとめられます。使わない日は家に置いておくので、荷室はそのまま使えます。</p></div>
   </div>
   <div class="faq-item">
-    <h3><span class="mk" aria-hidden="true">Q</span><span>走行中にガタついたり、壊れたりしませんか</span></h3>
-    <div class="a"><span class="mk" aria-hidden="true">A</span><p>普通の道路を走る分には問題ありません。能登半島地震の後、輪島周辺のうねった道路を走り続けたときは、パイプが数か所外れました。現地ではめ直して、そのまま使えました。</p></div>
+    <h3><span class="mk" aria-hidden="true">Q</span><span>2列目シートを倒した面は、フラットですか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>段差があります。ベッドキットは、脚の長さを後ろ側と前側で変えて、この段差を補っています。ベッドキットなしで寝ると、段差で腰が痛くなることがあります。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>ベッドの上に座って過ごせますか。寝るときは、どう動きますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>座って過ごすことはできません。かなりかがむ必要があります。寝るときは、運転席から後席に移動して、かがんで向きを変えて寝ます。筆者は運転席側を頭にしているので向きを変えますが、後席側を頭にするなら、向きを変える必要はありません。車では寝るだけ、という使い方に向いています。</p></div>
+  </div>
+  </div>
+  <div class="faq-group" data-cat="feel">
+  <h3 class="faq-cat">寝心地・快適さ・耐久</h3>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>寝心地はどうですか。マットは傷みませんか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>寝心地は、特に問題ありません。筆者は、ふだんのベッドも硬めが好みなので、好みに合っているかもしれません。2年使いましたが、フェイクレザーのカバーに問題はなく、ウレタンのへたりもありません。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>冬と夏は、快適に寝られますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>冬は、使用温度の目安が0℃・-15℃・-25℃(快適温度-15℃)のシュラフを使って、問題なく寝られました。夏は、窓を開けて、ウインドーネットを付けて寝られました。夏に使ったのは、輪島、長野、山梨、富山など、夜が比較的涼しい場所です。エアコンは使っていません。暑い地域の夜は、確認していません。</p></div>
+  </div>
+  <div class="faq-item">
+    <h3><span class="mk" aria-hidden="true">Q</span><span>窓の目隠しはどうしていますか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>ランクル250のディーラーオプションのスモークを、前の3面以外に付けています。</p></div>
   </div>
   <div class="faq-item">
     <h3><span class="mk" aria-hidden="true">Q</span><span>虫は入ってきませんか</span></h3>
     <div class="a"><span class="mk" aria-hidden="true">A</span><p>窓に被せる網戸タイプのウインドーネット(4枚セット)を使っています。窓を開けて換気できて、虫が入ってきたことはありません。</p></div>
   </div>
   <div class="faq-item">
-    <h3><span class="mk" aria-hidden="true">Q</span><span>設計図や部品表はありますか</span></h3>
-    <div class="a"><span class="mk" aria-hidden="true">A</span><p><a href="#design">ベッドキットの設計図と部品表</a>に載せています。12月版の、右側フレーム1台分です。部品は、矢崎化工のイレクターパイプとジョイントで、公式通販サイトの<a href="https://yzk-shop.net/" target="_blank" rel="noopener noreferrer">ヤザキショッピング</a>で買えます。そのほかに聞きたいことは、<a href="#contact">質問フォーム</a>からどうぞ。</p></div>
+    <h3><span class="mk" aria-hidden="true">Q</span><span>走行中にガタついたり、壊れたりしませんか</span></h3>
+    <div class="a"><span class="mk" aria-hidden="true">A</span><p>普通の道路を走る分には問題ありません。能登半島地震の後、輪島周辺のうねった道路を走り続けたときは、パイプが数か所外れました。現地ではめ直して、そのまま使えました。</p></div>
   </div>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>安全に使うための注意</h2>
+  <p>車中泊の一般的な注意と、このベッドキットを使うときの注意です。</p>
+  <ul class="change">
+    <li><b>走行中は人を乗せない</b><span>ベッドキットを組んだ状態では、2列目に座れません。ベッドの上に人を乗せて走らないでください。シートベルトを着用できません。</span></li>
+    <li><b>荒れた道では外れることがある</b><span>差し込み式なので、段差やうねりが続く道では、パイプが外れることがあります。走行前に、組み付けを確認してください。</span></li>
+    <li><b>荷物は動かないように固定する</b><span>急ブレーキや段差で、荷物が動かないよう、固定してから走ります。</span></li>
+    <li><b>寝るときはエンジンを止めて換気する</b><span>エンジンをかけたまま寝ると、排気ガスが車内に入る、一酸化炭素中毒のおそれがあります。</span></li>
+    <li><b>停める場所に気をつける</b><span>車中泊が禁止されている場所は避けます。周囲の迷惑にならないよう、静かに過ごします。</span></li>
+    <li><b>作る・使うのは自己責任</b><span>設計図と寸法は、筆者の車(VXディーゼル)での実例です。板の耐荷重は、体重70kgを目安にしています。作る場合は、ご自身の責任で、強度と安全を確認してください。</span></li>
+  </ul>
 </section>
 
 <section id="author">
@@ -662,6 +772,20 @@ section,#contact{scroll-margin-top:52px}
       bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     })});
   });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('faq');
+  if(!f)return;
+  f.classList.add('js');
+  var bs=[].slice.call(f.querySelectorAll('.faq-tabs button')),gs=[].slice.call(f.querySelectorAll('.faq-group'));
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var c=b.getAttribute('data-cat');
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    gs.forEach(function(g){g.classList.toggle('is-on',g.getAttribute('data-cat')===c)});
+    if(typeof gtag==='function')gtag('event','faq_tab',{faq_category:c});
+  })});
 })();
 </script>
 <a class="float-ask" id="floatAsk" href="https://docs.google.com/forms/d/e/1FAIpQLSeGQr8TnhJT7swyHMz7apE_-k87i1MA2Q1uLOKetnZNSvw6-A/viewform" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">質問する</a>
